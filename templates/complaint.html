@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>CampusOps Complaint Form</title>
+</head>
+
+<body>
+
+    <h1>CampusOps Complaint Form</h1>
+
+    <form action="/submit" method="POST">
+
+        <label>Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Category:</label><br>
+        <input type="text" name="category" required><br><br>
+
+        <label>Issue:</label><br>
+        <textarea name="issue" required></textarea><br><br>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+</body>
+
+</html>

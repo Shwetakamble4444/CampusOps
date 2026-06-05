@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Admin Dashboard</title>
+</head>
+
+<body>
+
+    <h1>CampusOps Admin Dashboard</h1>
+
+    <h2>Dashboard Statistics</h2>
+
+    <p>Total Complaints: {{ total }}</p>
+    <p>Pending Complaints: {{ pending }}</p>
+    <p>Resolved Complaints: {{ resolved }}</p>
+
+    <table border="1">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Category</th>
+            <th>Issue</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for complaint in complaints %}
+        <tr>
+            <td>{{ complaint.id }}</td>
+            <td>{{ complaint.name }}</td>
+            <td>{{ complaint.email }}</td>
+            <td>{{ complaint.category }}</td>
+            <td>{{ complaint.issue }}</td>
+            <td>{{ complaint.status }}</td>
+
+            <td>
+                <a href="/resolve/{{ complaint.id }}">
+                    Resolve
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>
